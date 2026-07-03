@@ -1,0 +1,96 @@
+{
+  "target": {
+    "name": "MoniCard sample"
+  },
+  "advertisement": {
+    "local_name": "MoniCard sample",
+    "manufacturer_data": {
+      "35389": "0100"
+    },
+    "service_uuids": []
+  },
+  "gatt": {
+    "mtu_size": 515,
+    "services": [
+      {
+        "handle": 14,
+        "uuid": "00000000-0000-0070-7061-5f696c666973",
+        "reversed_ascii_prefix": "sifli_app",
+        "characteristics": [
+          {
+            "handle": 15,
+            "uuid": "00000000-0000-0170-7061-5f696c666973",
+            "reversed_ascii_prefix": "sifli_app",
+            "properties": ["read", "write-without-response", "notify", "write"],
+            "max_write_without_response_size": 512,
+            "descriptors": [
+              {"handle": 17, "uuid": "00002902-0000-1000-8000-00805f9b34fb", "description": "Client Characteristic Configuration"}
+            ],
+            "read": {"hex": "00 00 00 00", "len": 4, "ascii": "...."}
+          }
+        ]
+      },
+      {
+        "handle": 18,
+        "uuid": "00000000-0000-0000-6473-5f696c666973",
+        "reversed_ascii_prefix": "sifli_sd",
+        "characteristics": [
+          {
+            "handle": 19,
+            "uuid": "00000000-0000-0100-6473-5f696c666973",
+            "reversed_ascii_prefix": "sifli_sd",
+            "role": "serial-config",
+            "properties": ["read", "write-without-response", "write"],
+            "max_write_without_response_size": 512,
+            "descriptors": [],
+            "read": {"hex": "00", "len": 1, "ascii": "."}
+          },
+          {
+            "handle": 21,
+            "uuid": "00000000-0000-0200-6473-5f696c666973",
+            "reversed_ascii_prefix": "sifli_sd",
+            "role": "serial-data",
+            "properties": ["read", "write-without-response", "notify", "write"],
+            "max_write_without_response_size": 512,
+            "descriptors": [
+              {"handle": 23, "uuid": "00002902-0000-1000-8000-00805f9b34fb", "description": "Client Characteristic Configuration"}
+            ],
+            "read": {"hex": "00", "len": 1, "ascii": "."}
+          }
+        ]
+      }
+    ]
+  },
+  "notification_probe": {
+    "seconds": 10,
+    "subscribed_characteristics": [
+      "00000000-0000-0170-7061-5f696c666973",
+      "00000000-0000-0200-6473-5f696c666973"
+    ],
+    "events": 0
+  },
+  "write_probe": {
+    "characteristic": "00000000-0000-0200-6473-5f696c666973",
+    "packet_hex": "1f 00 00 00",
+    "category_id": "0x1f",
+    "description": "empty complete SiFli serial packet",
+    "write_response": true,
+    "notifications": []
+  },
+  "reverse_engineering": {
+    "device_stack": "SiFli BLE services inferred from observed UUID byte prefixes and vendor docs",
+    "serial_packet_format": {
+      "category_id": "1 byte",
+      "flag": "1 byte; 0x00 complete, 0x01 first, 0x02 continue, 0x03 last",
+      "length": "2 little-endian bytes for complete packets",
+      "data": "payload bytes"
+    },
+    "sources": [
+      "https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/middleware/ble/ble_profile_serial.html",
+      "https://docs.sifli.com/projects/sdk/latest/sf32lb55x/example/ble/tip_cts/README.html",
+      "https://github.com/OpenSiFli/SiFli-SDK/blob/50fcf07cd55459188ff8f26c747ddda6c3842112/middleware/dfu_v2/transport/dfu_transport_ble.h",
+      "https://github.com/OpenSiFli/SiFli-SDK/blob/50fcf07cd55459188ff8f26c747ddda6c3842112/middleware/dfu_v2/transport/dfu_transport_ble.c"
+    ]
+  },
+  "known_issue": "Bleak 3.0.2/CoreBluetooth raised AssertionError and hung when reading CCCD descriptors; scripts skip descriptor reads by default."
+}

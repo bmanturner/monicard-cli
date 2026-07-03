@@ -1,0 +1,34 @@
+"""Observed MoniCard-0103 BLE constants.
+
+macOS/CoreBluetooth renders the SiFli UUID byte arrays in the form below.
+The reversed bytes decode to the SiFli ASCII names documented by SiFli:
+"sifli_app" and "sifli_sd".
+"""
+
+TARGET_NAME = "MoniCard-0103"
+MONICARD_MANUFACTURER_ID = 35389
+
+APP_SERVICE_UUID = "00000000-0000-0070-7061-5f696c666973"
+APP_CHARACTERISTIC_UUID = "00000000-0000-0170-7061-5f696c666973"
+
+SERIAL_SERVICE_UUID = "00000000-0000-0000-6473-5f696c666973"
+SERIAL_CONFIG_CHARACTERISTIC_UUID = "00000000-0000-0100-6473-5f696c666973"
+SERIAL_DATA_CHARACTERISTIC_UUID = "00000000-0000-0200-6473-5f696c666973"
+
+KNOWN_CHARACTERISTICS = {
+    "app": APP_CHARACTERISTIC_UUID,
+    "serial-config": SERIAL_CONFIG_CHARACTERISTIC_UUID,
+    "serial-data": SERIAL_DATA_CHARACTERISTIC_UUID,
+}
+
+NOTIFIABLE_CHARACTERISTICS = {
+    "app": APP_CHARACTERISTIC_UUID,
+    "serial-data": SERIAL_DATA_CHARACTERISTIC_UUID,
+}
+
+SERIAL_CATEGORY_DFU = 0x01
+SERIAL_CATEGORY_WATCHFACE_FILE = 0x04
+SERIAL_CATEGORY_MONICARD_CONTROL = 0x1F
+
+SIFLI_SERIAL_DOC = "https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/middleware/ble/ble_profile_serial.html"
+SIFLI_APP_UUID_DOC = "https://docs.sifli.com/projects/sdk/latest/sf32lb55x/example/ble/tip_cts/README.html"

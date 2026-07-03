@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+dist/
+build/
+*.egg-info/
+.DS_Store
+# Local BLE captures and unsanitized live data outputs.
+captures/
+data/live/
+data/raw/
+data/unsanitized/

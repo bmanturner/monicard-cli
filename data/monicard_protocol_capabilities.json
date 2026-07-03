@@ -1,0 +1,71 @@
+{
+  "target": "MoniCard",
+  "protocols": {
+    "ble_serial": {
+      "service_uuid": "00000000-0000-0000-6473-5f696c666973",
+      "data_characteristic_uuid": "00000000-0000-0200-6473-5f696c666973",
+      "frame": "category u8, flag u8, length u16 little-endian for complete/first fragments, payload bytes"
+    },
+    "file_upload": {
+      "category": "0x04",
+      "name": "SiFli WFPUSH2/watchface file transfer",
+      "capabilities": [
+        "upload files/media with start, file-info, file-start, data, file-end, transfer-end",
+        "zero-pad payload to 4-byte alignment before appending CRC32/MPEG2 little-endian",
+        "MoniCard-compatible media upload uses file_type 1 by default; generic SiFli custom file transfer uses file_type 3"
+      ],
+      "limitations": [
+        "No BLE list command found in WFPUSH2 firmware enum/handlers.",
+        "No BLE delete command found in WFPUSH2 firmware enum/handlers.",
+        "Remote firmware decides how uploaded image/GIF/video files are surfaced; the transfer layer only confirms bytes were accepted."
+      ]
+    },
+    "control": {
+      "category": "0x1f",
+      "capabilities": [
+        "read/write this device's business-card text",
+        "read received-card count",
+        "read/delete received cards by id",
+        "read/write buzzer, vibration, light, interest-sensing, ambience-light, and broadcast settings",
+        "read/write carousel interval seconds"
+      ],
+      "commands": {
+        "set_card_info": 14,
+        "resp_card_info": 15,
+        "read_card_info": 16,
+        "resp_read_card": 17,
+        "read_cards_count": 36,
+        "resp_cards_count": 37,
+        "read_card_by_id": 38,
+        "resp_card_by_id": 39,
+        "delete_card": 40,
+        "resp_delete_card": 41,
+        "control_info": 24,
+        "control_info_response": 25,
+        "set_carousel": 42,
+        "resp_carousel": 43,
+        "read_carousel": 44,
+        "resp_carousel_read": 45
+      }
+    }
+  },
+  "live_verification": {
+    "summary": "Local verification artifact paths removed; checks below were performed during protocol research.",
+    "settings_read": true,
+    "card_read": true,
+    "card_count": true,
+    "carousel_read": true,
+    "card_write_same": true,
+    "settings_write_same": true,
+    "png_upload": true,
+    "gif_upload": true
+  },
+  "sources": [
+    "https://github.com/stearnsbq/monicard-web",
+    "https://raw.githubusercontent.com/stearnsbq/monicard-web/main/src/services/bluetooth.ts",
+    "https://github.com/OpenSiFli/SiFli-Bluetooth/blob/main/include/bf0_sibles_serial_trans_service.h",
+    "https://github.com/OpenSiFli/SiFli-Bluetooth/blob/main/include/bf0_sibles_watchface.h",
+    "https://github.com/OpenSiFli/SiFli-Bluetooth/blob/main/service/ble/gatt_service/bf0_sibles_watchface.c",
+    "https://github.com/OpenSiFli/SiFli-SDK/blob/main/example/ble/file_transfer/src/file_recv.c"
+  ]
+}
